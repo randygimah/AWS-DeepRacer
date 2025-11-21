@@ -1,25 +1,27 @@
+"""reward_function1.py
+
+Baseline reward function (iteration 1).
+
+Summary
+- Uses an exponential penalty on distance from center, rewards being on-track, and
+    applies steering and throttle-based adjustments. Gives a per-step progress bonus
+    and a lap completion bonus.
+
+Key params used
+- all_wheels_on_track, is_offtrack, distance_from_center, track_width,
+    steering_angle, speed, waypoints, closest_waypoints, heading, progress, steps
+
+Behavior notes
+- Early hard fail for off-track.
+- Large reward boost when all wheels are on track.
+- Distance-from-center shaping via markers.
+- Encourages straight, high-speed runs and penalizes excessive steering or
+    high speed when steering.
+"""
+
+import math
+
 def reward_function(params):
-    '''
-   {
-        "all_wheels_on_track": Boolean,    # flag to indicate if the vehicle is on the track
-        "is_offtrack":Boolean,          #boolean flag to indicate whether the vehicle has gone off track
-        "x": float,                        # vehicle's x-coordinate in meters
-        "y": float,                        # vehicle's y-coordinate in meters
-        "distance_from_center": float,     # distance in meters from the track center 
-        "is_left_of_center": Boolean,      # Flag to indicate if the vehicle is on the left side to the track center or not. 
-        "heading": float,                  # vehicle's yaw in degrees
-        "progress": float,                 # percentage of track completed
-        "steps": int,                      # number steps completed
-        "speed": float,                    # vehicle's speed in meters per second (m/s)
-        "streering_angle": float,          # vehicle's steering angle in degrees
-        "track_width": float,              # width of the track
-        "waypoints": [[float, float], … ], # list of [x,y] as milestones along the track center
-        "closest_waypoints": [int, int]    # indices of the two nearest waypoints.
-    }
-    '''
-    
-    #import
-    import math
     
     #contants
     MAX_REWARD = 1e2
